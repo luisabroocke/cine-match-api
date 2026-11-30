@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/storage/recsys.db   # banco persistido no volume abaixo
+      ALPHA: "0.7"                                     # peso do filtro colaborativo
+    volumes:
+      - recsys_data:/app/storage
+    restart: unless-stopped
+
+  tests:                      # docker compose --profile test run --rm tests
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+
+volumes:
+  recsys_data:
