@@ -144,6 +144,12 @@ docker compose --profile test run --rm tests        # no container
 - `tests/test_api.py` — **integração** (API + banco + modelo): criar usuário/filme, avaliar, atualizar preferências, recomendações, 404/422, Swagger.
 - CI no GitHub Actions (`.github/workflows/ci.yml`) roda os testes e o build do Docker a cada push.
 
+### Execução automatizada
+
+Os testes e a construção da imagem Docker são verificados pelo GitHub Actions.
+
+[Consultar resultados no GitHub Actions](https://github.com/luisabroocke/cine-match-api/actions)
+
 ## 7. Estrutura do projeto
 ```
 .
